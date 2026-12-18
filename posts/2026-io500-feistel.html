@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feistel Networks for Random Block Orders - David Zmick</title>
+  <meta property="og:title" content="Feistel Networks for Random Block Orders">
+  <meta property="og:site_name" content="dpzmick.com">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dpzmick.com/posts/2026-io500-feistel.html">
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <script>
+    // before CSS loads the browser paints its own background; that flashes
+    document.documentElement.style.backgroundColor =
+      window.localStorage.getItem("theme") === "light" ? "#ffffff" : "#1d1f21";
+  </script>
+  <script type='text/javascript' src='/static/scripts.js' defer></script>
+  <link rel='stylesheet' type='text/css' href='/static/base.css?v=6' />
+  <script>
+    // write the right sheet directly, so light mode never loads the dark one
+    document.write("<link rel='stylesheet' type='text/css' id='theme-css' href='/static/" +
+      (window.localStorage.getItem("theme") === "light" ? "base16-tomorrow" : "base16-tomorrow-night") +
+      ".css' />");
+  </script>
+  <noscript><link rel='stylesheet' type='text/css' id='theme-css' href='/static/base16-tomorrow-night.css' /></noscript>
+</head>
+
+<body>
+  <div id="preamble" class="status">
+    <div id='#preamble'>
+      <h1><a href='/'>dpzmick.com</a></h1>
+    </div>
+  </div>
+  <div id="content">
+    <header>
+      <h1 class="title">Feistel Networks for Random Block Orders</h1>
+    </header>
+
+    <p>
+In my <a href="./2026-io500-random-order.html">last post</a>, Claude and I proposed a new way for the <a href="https://io500.org/">IO500</a> storage benchmark to pick its random read order.
+The test tries to read every block of an <code>N</code>-block file exactly once, in a random order, without storing a shuffled list.
+</p>
+
+<p>
+We created a function that shuffles <code>k</code>-bit numbers, picking <code>k</code> so that the range <code>[0, 2^k)</code> covers the entire file.
+We shuffled using a bit mixer (see the last post).
+Then we used <a href="https://web.cs.ucdavis.edu/~rogaway/papers/subset.pdf">cycle walking</a> (also known as "trying again"): if the shuffle lands in <code>[N, 2^k)</code>, shuffle again.
+</p>
+
+<p>
+A reviewer pointed out some discomfort with our made-up mixer constants, recommending we take a look at <a href="https://en.wikipedia.org/wiki/Feistel_cipher">Feistel networks</a>, so we built one.
+</p>
+
+<p>
+A Feistel network takes a <code>k</code>-bit number <code>x</code> and splits it into two halves: <code>L</code> (the high bits) and <code>R</code> (the low bits).
+It operates in rounds, with each round mixing <code>R</code> into <code>L</code>.
+This mixing is done with some function <code>f</code>, which takes a half and returns a random-looking number of the same size.
+Then it swaps the two halves.
+</p>
+
+<p>
+After a few rounds, it joins the halves back into a <code>k</code>-bit number:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-c"><code><span class="org-type">uint64_t</span> <span class="org-function-name">feistel</span>(<span class="org-type">uint64_t</span> <span class="org-variable-name">x</span>) {
+  <span class="org-type">uint64_t</span> <span class="org-variable-name">L</span> = high_half(x);
+  <span class="org-type">uint64_t</span> <span class="org-variable-name">R</span> = low_half(x);
+  <span class="org-keyword">for</span> (<span class="org-type">int</span> <span class="org-variable-name">round</span> = 0; round &lt; 8; round++) {
+    <span class="org-type">uint64_t</span> <span class="org-variable-name">new_L</span> = R;
+    <span class="org-type">uint64_t</span> <span class="org-variable-name">new_R</span> = L ^ f(round, R);
+    L = new_L;
+    R = new_R;
+  }
+  <span class="org-keyword">return</span> join(L, R);
+}
+</code></pre>
+</div>
+
+<p>
+Note that <code>f</code> takes the round number so it can vary its behavior per round.
+(If <code>k</code> is odd, one half just gets the extra bit.)
+</p>
+
+<p>
+We can keep our reversibility property (important for the bijection, again see the last post) with any <code>f</code>, including an <code>f</code> that is not itself reversible.
+Consider this code:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-c"><code><span class="org-type">uint64_t</span> <span class="org-function-name">unfeistel</span>(<span class="org-type">uint64_t</span> <span class="org-variable-name">y</span>) {
+  <span class="org-type">uint64_t</span> <span class="org-variable-name">L</span> = high_half(y);
+  <span class="org-type">uint64_t</span> <span class="org-variable-name">R</span> = low_half(y);
+  <span class="org-keyword">for</span> (<span class="org-type">int</span> <span class="org-variable-name">round</span> = 7; round &gt;= 0; round--) {
+    <span class="org-type">uint64_t</span> <span class="org-variable-name">old_R</span> = L;
+    <span class="org-type">uint64_t</span> <span class="org-variable-name">old_L</span> = R ^ f(round, old_R);
+    L = old_L;
+    R = old_R;
+  }
+  <span class="org-keyword">return</span> join(L, R);
+}
+</code></pre>
+</div>
+
+<p>
+After a round, the new <code>L</code> is the old <code>R</code>, so we can recompute <code>f</code> of it and xor it back out of the other half.
+Since <code>unfeistel(feistel(x)) == x</code> for every <code>x</code>, <code>feistel</code> is a bijection on <code>[0, 2^k)</code>.
+Cycle walking then handles the <code>[N, 2^k)</code> range, same as before.
+</p>
+
+<p>
+Nothing in the network depends on <code>k</code>, so there are no constants to tune.
+All of the mixing comes from <code>f</code>.
+</p>
+
+<p>
+For <code>f</code>, the reviewer suggested <a href="https://en.wikipedia.org/wiki/SipHash">SipHash-2-4</a>, a keyed hash designed for short inputs.
+A cheaper, unkeyed mixer like <code>splitmix64</code> would work fine as <code>f</code>, but it's nice to stick to well-known techniques, so the SipHash version is what IOR now uses by default.
+</p>
+
+<p>
+The Feistel version is slower than the bit mixer (about 150 ns per block on my laptop, vs about 5 ns), but both are tiny next to reading 4 KiB from storage.
+</p>
+
+<p>
+Overall, pretty neat.
+</p>
+
+  </div>
+
+  <div id="postamble" class="status">
+    <div id='#postamble'>
+      <a href='/'>home</a>
+      <a class='need-js' href='#/' onclick='switchModes()'>switch-color-mode</a>
+      <span id='perf-stats'></span>
+    </div>
+  </div>
+</body>
+</html>
