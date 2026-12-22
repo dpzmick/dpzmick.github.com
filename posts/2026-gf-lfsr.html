@@ -16,7 +16,7 @@
       window.localStorage.getItem("theme") === "light" ? "#ffffff" : "#1d1f21";
   </script>
   <script type='text/javascript' src='/static/scripts.js' defer></script>
-  <link rel='stylesheet' type='text/css' href='/static/base.css?v=6' />
+  <link rel='stylesheet' type='text/css' href='/static/base.css?v=7' />
   <script>
     // write the right sheet directly, so light mode never loads the dark one
     document.write("<link rel='stylesheet' type='text/css' id='theme-css' href='/static/" +
@@ -51,9 +51,6 @@ We need two things to understand this: a way to write rhythms as zeros and ones,
 </p>
 
 <style>
-  aside { border-left: 3px solid #666; padding-left: 1em; margin: 1.2em 0; font-size: 0.94em; opacity: 0.85; }
-  aside p:first-child { margin-top: 0; }
-  aside p:last-child { margin-bottom: 0; }
   details { border-left: 3px solid transparent; padding-left: 1em; margin: 1.2em 0; }
   details[open] { border-left-color: #666; }
   /* exported raw, so not in a <p> and gets no margins from anything */

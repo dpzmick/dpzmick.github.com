@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pleccative Numbers Almost Work - David Zmick</title>
+  <meta property="og:title" content="Pleccative Numbers Almost Work">
+  <meta property="og:site_name" content="dpzmick.com">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dpzmick.com/posts/2026-12-21-pleccative-numbers-almost-work.html">
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <script>
+    // before CSS loads the browser paints its own background; that flashes
+    document.documentElement.style.backgroundColor =
+      window.localStorage.getItem("theme") === "light" ? "#ffffff" : "#1d1f21";
+  </script>
+  <script type='text/javascript' src='/static/scripts.js' defer></script>
+  <link rel='stylesheet' type='text/css' href='/static/base.css?v=7' />
+  <script>
+    // write the right sheet directly, so light mode never loads the dark one
+    document.write("<link rel='stylesheet' type='text/css' id='theme-css' href='/static/" +
+      (window.localStorage.getItem("theme") === "light" ? "base16-tomorrow" : "base16-tomorrow-night") +
+      ".css' />");
+  </script>
+  <noscript><link rel='stylesheet' type='text/css' id='theme-css' href='/static/base16-tomorrow-night.css' /></noscript>
+</head>
+
+<body>
+  <div id="preamble" class="status">
+    <div id='#preamble'>
+      <h1><a href='/'>dpzmick.com</a></h1>
+    </div>
+  </div>
+  <div id="content">
+    <header>
+      <h1 class="title"><span class="third">Pleccative</span> Numbers Almost Work</h1>
+    </header>
+
+    <style>
+  .third { color: #4caf50; font-weight: bold; font-style: italic; }
+  .fourth { color: #ac83e8; font-weight: bold; font-style: italic; }
+</style>
+
+<p>
+There's a meme going around (since August<sup><a id="fnr.origin" class="footref" href="#fn.origin" role="doc-backlink">1</a></sup>): when there are two options, add a fun third option.
+</p>
+<ul class="org-ul">
+<li>day, night, and <span class="third">trian</span></li>
+<li>hot, cold, and <span class="third">pord</span></li>
+<li>accept, decline, and <span class="third">sicnorp</span></li>
+<li>like, dislike, and <span class="third">plagopt</span></li>
+<li>awake, asleep, and <span class="third">ahypna</span></li>
+</ul>
+
+
+<figure id="org0000001">
+<img src="../static/pleccative/pord.png" alt="pord.png">
+
+</figure>
+
+<p>
+At the end of November, someone <i>discovered</i> <a href="https://knowyourmeme.com/memes/pleccative-numbers"><span class="third">pleccative</span> numbers</a>, a third kind of number (we have positive, negative, and now <span class="third">pleccative</span>).
+<span class="third">Pleccative</span> numbers are written with a bar in front; for example, <span class="third">pleccative</span> three is <code>|3</code>.
+People are talking about the secret third options, composing sentences with them, and asking <a href="https://www.reddit.com/r/HypotheticalPhysics/comments/1yaq201/what_if_pord_existed/">"what if pord existed?"</a> on physics subreddits.
+</p>
+
+<p>
+What should <code>|3 + |5</code> even be? And what about <code>|3 + 4</code>?
+This is <i>exactly</i> the sort of question mathematicians ask!
+People are doing math for fun, and might not even realize it.
+</p>
+
+<p>
+Let's ruin it, and do the math for real.
+Can we make <span class="third">pleccative</span> numbers work?
+</p>
+<div id="outline-container-org0000002" class="outline-2">
+<h2 id="org0000002">What Counts as a <span class="third">Pleccative</span> Number?</h2>
+<div class="outline-text-2" id="text-org0000002">
+<p>
+The fun part of the meme is that you get <i>one</i> more option.
+If I ask you for the sign of a nonzero number, you can now tell me it's positive, negative, or <span class="third">pleccative</span>.
+</p>
+
+<p>
+Let's take that literally.
+We'll use positive whole-number quantities (1, 2, 3, etc.), then pick one of the three signs to form a number.
+For the quantity 4, my options are <code>+4</code>, <code>-4</code>, and <code>|4</code>.
+Zero is still just zero (there is no negative zero or <span class="third">pleccative</span> zero).
+</p>
+
+<p>
+I'll call the ordinary integers (&hellip;, -2, -1, 0, 1, 2, &hellip;) "normal" numbers.
+Whatever answer we get when we add two numbers together has to be either a normal number or a <span class="third">pleccative</span> number.
+</p>
+</div>
+</div>
+<div id="outline-container-org0000003" class="outline-2">
+<h2 id="org0000003">Addition</h2>
+<div class="outline-text-2" id="text-org0000003">
+<p>
+Adding normal numbers together should work exactly like it always has.
+<code>3 + 5</code> is still <code>8</code>, and <code>-3 + -5</code> is still <code>-8</code>.
+Intuitively, we'd like addition of two <span class="third">pleccative</span> numbers to work the same way: <code>|3 + |5</code> is <code>|8</code>.
+</p>
+
+<p>
+We should be able to add up a bunch of numbers in any order (the <b>commutative property</b>).
+We should also get the same answer however we group them (the <b>associative property</b>).
+Also, adding zero to any value should give us back that value, so <code>|3 + 0 = |3</code>.
+</p>
+
+<p>
+Those rules do not seem to tell us anything about <code>|3 + 4</code>.
+But if we explore the implications of these rules, we'll see that there's really only one way to make all of this work.
+</p>
+</div>
+<div id="outline-container-org0000004" class="outline-3">
+<h3 id="org0000004">Normal Addition</h3>
+<div class="outline-text-3" id="text-org0000004">
+<p>
+Addition of normal numbers moves us left or right along the number line:
+</p>
+
+<svg viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from -6 to 6. Starting at 2, adding 3 moves right to 5, and adding -4 moves left to -2." style="display:block;margin:1.5em auto;max-width:560px;width:100%;height:auto;font-family:Consolas,Monaco,monospace">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<line x1="20.0" y1="85.0" x2="540.0" y2="85.0" stroke="#666" stroke-width="1.5" />
+<line x1="40.0" y1="80.0" x2="40.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="40.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">-6</text>
+<line x1="80.0" y1="80.0" x2="80.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="80.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">-5</text>
+<line x1="120.0" y1="80.0" x2="120.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="120.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">-4</text>
+<line x1="160.0" y1="80.0" x2="160.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="160.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">-3</text>
+<line x1="200.0" y1="80.0" x2="200.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="200.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">-2</text>
+<line x1="240.0" y1="80.0" x2="240.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="240.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">-1</text>
+<line x1="280.0" y1="80.0" x2="280.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="280.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">0</text>
+<line x1="320.0" y1="80.0" x2="320.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="320.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">1</text>
+<line x1="360.0" y1="80.0" x2="360.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="360.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">2</text>
+<line x1="400.0" y1="80.0" x2="400.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="400.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">3</text>
+<line x1="440.0" y1="80.0" x2="440.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="440.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">4</text>
+<line x1="480.0" y1="80.0" x2="480.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="480.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">5</text>
+<line x1="520.0" y1="80.0" x2="520.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="520.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">6</text>
+<path d="M360.0 77 Q420.0 32 480.0 77" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
+<text x="420.0" y="48.5" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">+3</text>
+<path d="M360.0 77 Q280.0 -18 200.0 77" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
+<text x="280.0" y="23.5" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">+ -4</text>
+<circle cx="360.0" cy="85" r="4" fill="currentColor"/>
+</svg>
+</div>
+</div>
+<div id="outline-container-org0000009" class="outline-3">
+<h3 id="org0000009"><span class="third">Pleccative</span> Addition</h3>
+<div class="outline-text-3" id="text-org0000009">
+<p>
+<span class="third">Pleccative</span> numbers aren't positive or negative, so <code>|3</code> isn't on the number line.
+</p>
+
+<p>
+One proposal is that adding a <span class="third">pleccative</span> number and a "normal" number always brings you "closer" to zero<sup><a id="fnr.lord" class="footref" href="#fn.lord" role="doc-backlink">2</a></sup>:
+</p>
+
+<pre class="example" id="org0000005">
+|3 + 4  =  1
+|3 + -4 = -1
+</pre>
+
+<p>
+We already agreed that <code>|3 + 0 = |3</code>.
+Unfortunately, the "closer to zero" proposal breaks the associative property.
+Consider:
+</p>
+<pre class="example" id="org0000006">
+(|3 + 4) + -4   should equal   |3 + (4 + -4)
+   1     + -4                  |3 +    0
+     -3              ≠              |3
+</pre>
+
+<p>
+Could we fix this by picking a different normal number for <code>|3 + 4</code>?
+</p>
+
+<p>
+Nope. On the right, <code>4 + -4</code> is zero, and adding zero to <code>|3</code> gives us back <code>|3</code>.
+On the left, if <code>|3 + 4</code> were <i>any</i> normal number, adding <code>-4</code> would give us another normal number.
+We'd never get back to <code>|3</code>.
+</p>
+
+<p>
+This generalizes. We do not have to use <code>|3</code>, <code>4</code>, and <code>-4</code>. So we have a new rule:
+</p>
+<blockquote>
+<p>
+Adding a normal number to a <span class="third">pleccative</span> number has to give me a <span class="third">pleccative</span> number.
+</p>
+</blockquote>
+
+<p>
+Okay, but <i>which</i> <span class="third">pleccative</span> number?
+</p>
+
+<p>
+Here's one rule that works:
+</p>
+<blockquote>
+<p>
+<span class="third">Pleccative</span> numbers <i>swallow</i> normal numbers from either side.
+</p>
+</blockquote>
+
+<p>
+Let's check it:
+</p>
+
+<ul class="org-ul">
+<li><b>Commutative property</b>: <code>|3 + 4 = |3</code> and <code>4 + |3 = |3</code>.</li>
+<li><b>Zero</b> still works: <code>|3 + 0 = |3</code>.</li>
+<li>Nothing breaks with <span class="third">pleccative</span> + <span class="third">pleccative</span>: <code>|3 + |5 = |8</code>.</li>
+</ul>
+
+<p>
+The <b>associative property</b> (grouping doesn't matter) works too:
+</p>
+<pre class="example" id="org0000007">
+(|3 + 4) + -4   should equal   |3 + (4 + -4)
+   |3    + -4                  |3 +    0
+     |3              =              |3
+</pre>
+
+<p>
+If there's even one <span class="third">pleccative</span> number in the sum, all the normal numbers eventually get swallowed, whether we add them up first or swallow them one at a time.
+So, however we group things, we get the sum of just the <span class="third">pleccative</span> numbers.
+</p>
+
+<p>
+This version of <span class="third">pleccative</span> addition follows all of our rules, but it feels like we cheated.
+</p>
+
+<aside id="org0000008">
+<p>
+This is called a <i>commutative monoid</i>: a collection of things that you can add in any order, with any grouping, and with a zero that does nothing.
+</p>
+</aside>
+</div>
+</div>
+</div>
+<div id="outline-container-org000000d" class="outline-2">
+<h2 id="org000000d">Could We Do Any Better?</h2>
+<div class="outline-text-2" id="text-org000000d">
+<p>
+We've already figured out that <code>|3 + 4</code> has to be <span class="third">pleccative</span>.
+But why does it have to be <code>|3</code>? Why couldn't it be some other value like <code>|7</code> or <code>|67</code>?
+</p>
+
+<p>
+Let's start with a simpler problem.
+What is <code>|1 + 4</code>?
+</p>
+
+<p>
+First, observe that <code>|1 + |1</code> is the <i>only</i> way to add two <span class="third">pleccative</span> numbers together and get <code>|2</code>.
+</p>
+
+<aside id="org000000a">
+<p>
+<span class="third">Pleccative</span> quantities are positive whole numbers, and the only two that add up to 2 are 1 and 1.
+</p>
+</aside>
+
+<p>
+So then, what if we take two copies of <code>|1</code>, add 4 to one of them and -4 to the other, then add the results together?
+Since order and grouping don't matter, I can move the 4 and -4 next to each other:
+</p>
+
+<pre class="example" id="org000000b">
+  (|1 + 4) + (|1 + -4)
+= (|1 + |1) + (4 + -4)
+= |2 + 0
+= |2
+</pre>
+
+<p>
+It's hardly surprising that 4 and -4 cancel.
+The interesting bit is that <code>|1 + 4</code> and <code>|1 + -4</code> <i>both have to be <span class="third">pleccative</span></i>.
+</p>
+
+<p>
+There's only one way two <span class="third">pleccative</span> numbers can add up to <code>|2</code>.
+So both <code>|1 + 4</code> and <code>|1 + -4</code> have to be <code>|1</code>!
+</p>
+
+<p>
+I could have picked any normal number in place of 4 and added its negative to the other copy.
+So <code>|1</code> has to swallow <i>every</i> normal number.
+</p>
+
+<p>
+So what about <code>|3 + 4</code>?
+We know that <code>|3 = |1 + |1 + |1</code>, so:
+</p>
+
+<pre class="example" id="org000000c">
+  |3 + 4
+= |1 + |1 + (|1 + 4)
+= |1 + |1 + |1
+= |3
+</pre>
+
+<p>
+Every <span class="third">pleccative</span> number is just a bunch of copies of <code>|1</code> added together.
+We can always group the normal number with one of those copies and it'll get swallowed.
+</p>
+
+<p>
+We've just proved that swallowing is the <i>only</i> way to add these numbers and keep all of our rules: the rules didn't merely permit this behavior, they forced it.
+</p>
+</div>
+</div>
+<div id="outline-container-org000000f" class="outline-2">
+<h2 id="org000000f">Subtraction</h2>
+<div class="outline-text-2" id="text-org000000f">
+<p>
+Does subtraction still work?
+If I start with 3, add 7, then subtract 7, I get 3 back.
+I'd like to be able to do this with <span class="third">pleccative</span> numbers too.
+</p>
+
+<p>
+Suppose I start with 4 and add <code>|3</code>. I get <code>|3</code>.
+Suppose I start with 5 and add <code>|3</code>. I get <code>|3</code>.
+</p>
+
+<p>
+Now subtract <code>|3</code>.
+</p>
+
+<p>
+Do I get 4 or 5?
+</p>
+
+<p>
+I could have started with <i>any</i> normal number.
+Adding <code>|3</code> swallowed the information I need to undo the addition.
+</p>
+
+<aside id="org000000e">
+<p>
+If there were some number that undid adding <code>|3</code>, we could add it to both sides of <code>4 + |3 = 5 + |3</code> and get <code>4 = 5</code>.
+Oops.
+</p>
+</aside>
+
+<p>
+So, our rules forced addition to behave a certain way, and now subtraction <i>cannot work</i>.
+</p>
+</div>
+</div>
+<div id="outline-container-org0000010" class="outline-2">
+<h2 id="org0000010">This Is Abstract Algebra</h2>
+<div class="outline-text-2" id="text-org0000010">
+<p>
+I think it's pretty neat that we can make up a bunch of nonsense and then <i>prove</i> something about it.
+</p>
+
+<p>
+We never really decided what a <span class="third">pleccative</span> number <i>is</i>.
+We just picked a few rules we'd like addition to follow, then determined the full behavior of the system.
+Picking a set of rules for operations like addition and figuring out what follows from those rules is a big part of <i>abstract algebra</i>.
+</p>
+
+<p>
+Continue here, where we'll relax the rules and try again: <a href="./2026-12-21-fixing-pleccative-numbers.html"><span class="third">Pleccative</span> Numbers Require a Secret <span class="fourth">Fourth Option</span></a>.
+</p>
+</div>
+</div>
+<div id="outline-container-org0000011" class="outline-2">
+<h2 id="org0000011">AI Disclosure</h2>
+<div class="outline-text-2" id="text-org0000011">
+<ul class="org-ul">
+<li>I wrote nearly all of the prose, but AI was used heavily to review drafts, check the math, and help develop the proofs.</li>
+<li>The diagrams were generated by AI-written code.</li>
+</ul>
+</div>
+</div>
+<div id="footnotes">
+<h2 class="footnotes">Footnotes: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.origin" class="footnum" href="#fnr.origin" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+According to <a href="https://knowyourmeme.com/memes/pleccative-numbers">Know Your Meme</a>, it started on August 15, 2026, when X user @SlimerSlimy tried to invent a third thing besides day and night for a fictional world, and posted "trian" (which works in a 36-hour day) the next day.
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.lord" class="footnum" href="#fnr.lord" role="doc-backlink">2</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+Posted by X user @L0rdskywarppp on December 1, 2026, via <a href="https://knowyourmeme.com/memes/pleccative-numbers">Know Your Meme</a>.
+</p></div></div>
+
+
+</div>
+</div>
+  </div>
+
+  <div id="postamble" class="status">
+    <div id='#postamble'>
+      <a href='/'>home</a>
+      <a class='need-js' href='#/' onclick='switchModes()'>switch-color-mode</a>
+      <span id='perf-stats'></span>
+    </div>
+  </div>
+</body>
+</html>

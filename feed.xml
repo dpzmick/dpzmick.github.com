@@ -9,6 +9,999 @@
     <email>david@dpzmick.com</email>
   </author>
   <entry>
+    <title>Pleccative Numbers Require a Secret Fourth Option</title>
+    <link rel="alternate" type="text/html" href="http://dpzmick.com/posts/2026-12-21-fixing-pleccative-numbers.html"/>
+    <id>urn:uuid:a4937d28-9e39-3366-9d28-b726420b972d</id>
+    <updated>2026-12-21</updated>
+    <content type="html">
+      <![CDATA[<style>.org-src-container {white-space: pre; font-family: monospace }</style>
+               <style>
+  .third { color: #4caf50; font-weight: bold; font-style: italic; }
+  .fourth { color: #ac83e8; font-weight: bold; font-style: italic; }
+  details { border-left: 3px solid transparent; padding-left: 1em; margin: 1.2em 0; }
+  details[open] { border-left-color: #666; }
+</style>
+
+<p>
+In <a href="./2026-12-21-pleccative-numbers-almost-work.html"><span class="third">Pleccative</span> Numbers Almost Work</a>, we added a third sign to the integers.
+Along with <code>+3</code> and <code>-3</code>, we had <span class="third">pleccative</span> three, written <code>|3</code>.
+We got addition to work, then proved we'd made subtraction impossible.
+</p>
+<div id="outline-container-org0000001" class="outline-2">
+<h2 id="org0000001">Addition and Subtraction</h2>
+<div class="outline-text-2" id="text-org0000001">
+<p>
+Last time, every sum had to be positive, negative, <span class="third">pleccative</span>, or zero.
+With that restriction, our other rules forced <code>|3</code> to swallow the 4 in <code>4 + |3</code>.
+What if we just let it be <code>4 + |3</code>?
+</p>
+
+<p>
+We'll give each number two parts, a normal part and a <span class="third">pleccative</span> part.
+We can plot the normal part horizontally and the <span class="third">pleccative</span> part vertically.
+Each point on the grid <i>is a single number</i>.
+</p>
+
+<svg viewBox="0 0 460 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Each dot is one number. The normal part runs horizontally and the pleccative part vertically. The circled point is (4, 3)." style="display:block;margin:1.5em auto;max-width:460px;width:100%;height:auto;font-family:Consolas,Monaco,monospace">
+<line x1="28.0" y1="156.0" x2="428.0" y2="156.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="116.0" x2="428.0" y2="116.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="76.0" x2="428.0" y2="76.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="36.0" x2="428.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="196.0" x2="28.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="68.0" y1="196.0" x2="68.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="108.0" y1="196.0" x2="108.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="148.0" y1="196.0" x2="148.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="188.0" y1="196.0" x2="188.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="228.0" y1="196.0" x2="228.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="268.0" y1="196.0" x2="268.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="308.0" y1="196.0" x2="308.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="348.0" y1="196.0" x2="348.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="388.0" y1="196.0" x2="388.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="428.0" y1="196.0" x2="428.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="196.0" x2="428.0" y2="196.0" stroke="#666" stroke-width="2" />
+<line x1="188.0" y1="196.0" x2="188.0" y2="36.0" stroke="#4caf50" stroke-width="2" />
+<line x1="188.0" y1="76.0" x2="339.0" y2="76.0" stroke="#4caf50" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="348.0" y1="196.0" x2="348.0" y2="85.0" stroke="#4caf50" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="28" cy="196" r="2.8" fill="currentColor"/>
+<circle cx="68" cy="196" r="2.8" fill="currentColor"/>
+<circle cx="108" cy="196" r="2.8" fill="currentColor"/>
+<circle cx="148" cy="196" r="2.8" fill="currentColor"/>
+<circle cx="188" cy="196" r="2.8" fill="currentColor"/>
+<circle cx="228" cy="196" r="2.8" fill="currentColor"/>
+<circle cx="268" cy="196" r="2.8" fill="currentColor"/>
+<circle cx="308" cy="196" r="2.8" fill="currentColor"/>
+<circle cx="348" cy="196" r="4" fill="currentColor"/>
+<circle cx="388" cy="196" r="2.8" fill="currentColor"/>
+<circle cx="428" cy="196" r="2.8" fill="currentColor"/>
+<circle cx="28" cy="156" r="2.8" fill="currentColor"/>
+<circle cx="68" cy="156" r="2.8" fill="currentColor"/>
+<circle cx="108" cy="156" r="2.8" fill="currentColor"/>
+<circle cx="148" cy="156" r="2.8" fill="currentColor"/>
+<circle cx="188" cy="156" r="2.8" fill="#4caf50"/>
+<circle cx="228" cy="156" r="2.8" fill="currentColor"/>
+<circle cx="268" cy="156" r="2.8" fill="currentColor"/>
+<circle cx="308" cy="156" r="2.8" fill="currentColor"/>
+<circle cx="348" cy="156" r="2.8" fill="currentColor"/>
+<circle cx="388" cy="156" r="2.8" fill="currentColor"/>
+<circle cx="428" cy="156" r="2.8" fill="currentColor"/>
+<circle cx="28" cy="116" r="2.8" fill="currentColor"/>
+<circle cx="68" cy="116" r="2.8" fill="currentColor"/>
+<circle cx="108" cy="116" r="2.8" fill="currentColor"/>
+<circle cx="148" cy="116" r="2.8" fill="currentColor"/>
+<circle cx="188" cy="116" r="2.8" fill="#4caf50"/>
+<circle cx="228" cy="116" r="2.8" fill="currentColor"/>
+<circle cx="268" cy="116" r="2.8" fill="currentColor"/>
+<circle cx="308" cy="116" r="2.8" fill="currentColor"/>
+<circle cx="348" cy="116" r="2.8" fill="currentColor"/>
+<circle cx="388" cy="116" r="2.8" fill="currentColor"/>
+<circle cx="428" cy="116" r="2.8" fill="currentColor"/>
+<circle cx="28" cy="76" r="2.8" fill="currentColor"/>
+<circle cx="68" cy="76" r="2.8" fill="currentColor"/>
+<circle cx="108" cy="76" r="2.8" fill="currentColor"/>
+<circle cx="148" cy="76" r="2.8" fill="currentColor"/>
+<circle cx="188" cy="76" r="4" fill="#4caf50"/>
+<circle cx="228" cy="76" r="2.8" fill="currentColor"/>
+<circle cx="268" cy="76" r="2.8" fill="currentColor"/>
+<circle cx="308" cy="76" r="2.8" fill="currentColor"/>
+<circle cx="348" cy="76" r="4" fill="currentColor"/>
+<circle cx="388" cy="76" r="2.8" fill="currentColor"/>
+<circle cx="428" cy="76" r="2.8" fill="currentColor"/>
+<circle cx="28" cy="36" r="2.8" fill="currentColor"/>
+<circle cx="68" cy="36" r="2.8" fill="currentColor"/>
+<circle cx="108" cy="36" r="2.8" fill="currentColor"/>
+<circle cx="148" cy="36" r="2.8" fill="currentColor"/>
+<circle cx="188" cy="36" r="2.8" fill="#4caf50"/>
+<circle cx="228" cy="36" r="2.8" fill="currentColor"/>
+<circle cx="268" cy="36" r="2.8" fill="currentColor"/>
+<circle cx="308" cy="36" r="2.8" fill="currentColor"/>
+<circle cx="348" cy="36" r="2.8" fill="currentColor"/>
+<circle cx="388" cy="36" r="2.8" fill="currentColor"/>
+<circle cx="428" cy="36" r="2.8" fill="currentColor"/>
+<text x="188.0" y="17.0" font-size="14" text-anchor="middle" fill="#4caf50" font-weight="bold">pleccative</text>
+<text x="428.0" y="219.0" font-size="14" text-anchor="end" fill="currentColor" font-weight="normal">normal</text>
+<text x="188.0" y="219.0" font-size="14" text-anchor="middle" fill="currentColor" font-weight="normal">0</text>
+<text x="348.0" y="219.0" font-size="14" text-anchor="middle" fill="currentColor" font-weight="normal">4</text>
+<text x="180.0" y="68.0" font-size="14" text-anchor="end" fill="#4caf50" font-weight="bold">|3</text>
+<circle cx="348" cy="76" r="9" fill="none" stroke="#4caf50" stroke-width="2"/>
+<text x="356.0" y="63.0" font-size="15" text-anchor="start" fill="currentColor" font-weight="bold">(4, 3)</text>
+</svg>
+
+<p>
+For example, 4 is <code>(4, 0)</code>, <code>|3</code> is <code>(0, 3)</code>, and <code>4 + |3</code> is the circled point, <code>(4, 3)</code>.
+Notice that <code>|0</code> and 0 are both <code>(0, 0)</code>. There's still only one zero.
+</p>
+</div>
+<div id="outline-container-org0000002" class="outline-3">
+<h3 id="org0000002">Addition</h3>
+<div class="outline-text-3" id="text-org0000002">
+<p>
+Add the two parts separately.
+</p>
+
+<p>
+\[
+(a,b) + (c,d) = (a+c, b+d)
+\]
+</p>
+
+<p>
+Let's start at <code>3 + |1</code>.
+Adding <code>-1 + |2</code> moves us left 1 and up 2, landing at <code>2 + |3</code>.
+</p>
+
+<svg viewBox="0 0 460 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Start at 3 + |1 and move left 1 and up 2 to 2 + |3." style="display:block;margin:1.5em auto;max-width:460px;width:100%;height:auto;font-family:Consolas,Monaco,monospace">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<line x1="28.0" y1="156.0" x2="428.0" y2="156.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="116.0" x2="428.0" y2="116.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="76.0" x2="428.0" y2="76.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="36.0" x2="428.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="196.0" x2="28.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="68.0" y1="196.0" x2="68.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="108.0" y1="196.0" x2="108.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="148.0" y1="196.0" x2="148.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="188.0" y1="196.0" x2="188.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="228.0" y1="196.0" x2="228.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="268.0" y1="196.0" x2="268.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="308.0" y1="196.0" x2="308.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="348.0" y1="196.0" x2="348.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="388.0" y1="196.0" x2="388.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="428.0" y1="196.0" x2="428.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="196.0" x2="428.0" y2="196.0" stroke="#666" stroke-width="2" />
+<line x1="188.0" y1="196.0" x2="188.0" y2="36.0" stroke="#4caf50" stroke-width="2" />
+<text x="188.0" y="17.0" font-size="14" text-anchor="middle" fill="#4caf50" font-weight="bold">pleccative</text>
+<text x="428.0" y="219.0" font-size="14" text-anchor="end" fill="currentColor" font-weight="normal">normal</text>
+<text x="188.0" y="219.0" font-size="14" text-anchor="middle" fill="currentColor" font-weight="normal">0</text>
+<line x1="308.0" y1="156.0" x2="270.2" y2="80.5" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
+<circle cx="308" cy="156" r="4" fill="currentColor"/>
+<circle cx="268" cy="76" r="4" fill="currentColor"/>
+<text x="318.0" y="174.0" font-size="14" text-anchor="start" fill="currentColor" font-weight="bold">3 + <tspan fill="#4caf50">|1</tspan></text>
+<text x="278.0" y="66.0" font-size="14" text-anchor="start" fill="currentColor" font-weight="bold">2 + <tspan fill="#4caf50">|3</tspan></text>
+<text x="302.0" y="121.0" font-size="14" text-anchor="start" fill="currentColor" font-weight="normal">+ (-1 + <tspan fill="#4caf50">|2</tspan>)</text>
+</svg>
+</div>
+</div>
+<div id="outline-container-org0000004" class="outline-3">
+<h3 id="org0000004">Subtraction</h3>
+<div class="outline-text-3" id="text-org0000004">
+<p>
+Subtract the two parts separately.
+</p>
+
+<p>
+\[
+(a,b) - (c,d) = (a-c, b-d)
+\]
+</p>
+
+<p>
+Let's start at <code>3 + |1</code> again, but this time subtract <code>1 + |3</code>.
+</p>
+
+<pre class="example" id="org0000003">
+(3, 1) - (1, 3) = (2, -2)
+</pre>
+
+<p>
+Moving left 1 and down 3 takes us right off the bottom of our grid!
+We'll have to extend the vertical axis below zero.
+</p>
+
+<p>
+I guess we have negative <span class="third">pleccative</span> numbers now!
+Let's call them <span class="fourth">neccative</span> numbers and give them their own sign.
+If <span class="third">|2</span> is <span class="third">pleccative</span> two, <span class="fourth">‖2</span> is <span class="fourth">neccative</span> two.
+</p>
+
+<svg viewBox="0 0 460 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="From 3 + |1, subtract 1 + |3 by moving left 1 and down 3 to 2 plus neccative 2." style="display:block;margin:1.5em auto;max-width:460px;width:100%;height:auto;font-family:Consolas,Monaco,monospace">
+<defs><marker id="subtract-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<line x1="28.0" y1="316.0" x2="428.0" y2="316.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="276.0" x2="428.0" y2="276.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="236.0" x2="428.0" y2="236.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="156.0" x2="428.0" y2="156.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="116.0" x2="428.0" y2="116.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="76.0" x2="428.0" y2="76.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="36.0" x2="428.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="316.0" x2="28.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="68.0" y1="316.0" x2="68.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="108.0" y1="316.0" x2="108.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="148.0" y1="316.0" x2="148.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="188.0" y1="316.0" x2="188.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="228.0" y1="316.0" x2="228.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="268.0" y1="316.0" x2="268.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="308.0" y1="316.0" x2="308.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="348.0" y1="316.0" x2="348.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="388.0" y1="316.0" x2="388.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="428.0" y1="316.0" x2="428.0" y2="36.0" stroke="#666" stroke-width="1" stroke-opacity=".25"/>
+<line x1="28.0" y1="196.0" x2="428.0" y2="196.0" stroke="#666" stroke-width="2" />
+<line x1="188.0" y1="196.0" x2="188.0" y2="36.0" stroke="#4caf50" stroke-width="2" />
+<line x1="188.0" y1="196.0" x2="188.0" y2="316.0" stroke="#ac83e8" stroke-width="2" />
+<text x="188.0" y="341.0" font-size="14" text-anchor="middle" fill="#ac83e8" font-weight="bold">neccative</text>
+<text x="188.0" y="17.0" font-size="14" text-anchor="middle" fill="#4caf50" font-weight="bold">pleccative</text>
+<text x="428.0" y="185.0" font-size="14" text-anchor="end" fill="currentColor" font-weight="normal">normal</text>
+<text x="178.0" y="219.0" font-size="14" text-anchor="middle" fill="currentColor" font-weight="normal">0</text>
+<line x1="308.0" y1="156.0" x2="269.6" y2="271.3" stroke="currentColor" stroke-width="2" marker-end="url(#subtract-arr)"/>
+<circle cx="308" cy="156" r="4" fill="currentColor"/>
+<circle cx="268" cy="276" r="4" fill="currentColor"/>
+<text x="318.0" y="146.0" font-size="14" text-anchor="start" fill="currentColor" font-weight="bold">3 + <tspan fill="#4caf50">|1</tspan></text>
+<text x="278.0" y="294.0" font-size="14" text-anchor="start" fill="currentColor" font-weight="bold">2 + <tspan fill="#ac83e8">‖2</tspan></text>
+<text x="302.0" y="221.0" font-size="14" text-anchor="start" fill="currentColor" font-weight="normal">− (1 + <tspan fill="#4caf50">|3</tspan>)</text>
+</svg>
+
+<p>
+So the point <code>(2, -2)</code> is 2 + <span class="fourth">‖2</span>.
+</p>
+</div>
+</div>
+<div id="outline-container-org0000007" class="outline-3">
+<h3 id="org0000007">Does It Work?</h3>
+<div class="outline-text-3" id="text-org0000007">
+<p>
+We're just doing two independent additions of integers.
+Order and grouping don't matter for either part, and adding <code>(0, 0)</code> doesn't change either one.
+So we have a <i>commutative monoid</i> again.
+</p>
+
+<p>
+Last time, after adding <code>|3</code>, I couldn't tell if I'd started with 4 or 5.
+Let's subtract <code>|3</code> from both answers this time.
+</p>
+
+<pre class="example" id="org0000005">
+(4, 3) - (0, 3) = (4, 0)
+(5, 3) - (0, 3) = (5, 0)
+</pre>
+
+<p>
+In general, we can undo adding <code>(a, b)</code> by adding <code>(-a, -b)</code>.
+These two numbers are <i>additive inverses</i> of each other.
+</p>
+
+<aside id="org0000006">
+<p>
+A monoid in which every element has an inverse is called a <i>group</i>.
+We've built a <i>commutative group</i>.
+</p>
+</aside>
+
+<p>
+Nothing above depends on the parts being integers, so from here on we'll allow both parts to be arbitrary real numbers.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org0000008" class="outline-2">
+<h2 id="org0000008">Multiplication and Division</h2>
+<div class="outline-text-2" id="text-org0000008">
+<p>
+I can tell you that <code>-37 × -123</code> is positive without having to multiply 37 by 123.
+We'd like to keep that rule:
+</p>
+<blockquote>
+<p>
+If you tell me the signs of the two numbers you're multiplying, I should be able to tell you the sign of the answer.
+</p>
+</blockquote>
+
+<p>
+Order and grouping shouldn't matter, and I'd like to keep the <i>distributive property</i>.
+I'd also like to be able to undo multiplication by any nonzero number. That's division.
+</p>
+</div>
+<div id="outline-container-org000000b" class="outline-3">
+<h3 id="org000000b">Multiplying the Signs</h3>
+<div class="outline-text-3" id="text-org000000b">
+<p>
+Let's multiply 1, -1, <span class="third">|1</span> and <span class="fourth">‖1</span> in pairs.
+If we multiply the quantities as usual, we always get 1.
+All we have to figure out is the sign.
+</p>
+
+<p>
+Multiplying by 1 leaves the sign alone.
+Multiplying by -1 swaps positive with negative and <span class="third">pleccative</span> with <span class="fourth">neccative</span>.
+After all, <span class="fourth">neccative</span> just means negative <span class="third">pleccative</span>.
+</p>
+
+<p>
+What's <code>|1 × |1</code>? Let's call the answer <code>p</code> for now.
+Since <code>‖1</code> is the negative of <code>|1</code>, we get <code>-p</code> for <code>|1 × ‖1</code>.
+</p>
+
+<pre class="example" id="org0000009">
+|1 ×  1 = |1
+|1 × -1 = ‖1
+|1 × |1 =  p
+|1 × ‖1 = -p
+</pre>
+
+<p>
+To undo multiplication by <code>|1</code>, we need four different answers.
+We've already used <code>|1</code> and <code>‖1</code>, so <code>p</code> has to be 1 or -1.
+</p>
+
+<pre class="example" id="org000000a">
+             Option 1    Option 2
+|1 × |1 =        1          -1
+|1 × ‖1 =       -1           1
+</pre>
+</div>
+</div>
+<div id="outline-container-org0000010" class="outline-3">
+<h3 id="org0000010">Can We Divide?</h3>
+<div class="outline-text-3" id="text-org0000010">
+<p>
+Let's try option 1, where <code>|1 × |1 = 1</code>.
+What happens if we multiply <code>1 + |1</code> by <code>|1</code>?
+Using the distributive property, we get
+</p>
+
+<pre class="example" id="org000000c">
+  (1 + |1) × |1
+= (1 × |1) + (|1 × |1)
+= |1 + 1
+= 1 + |1
+</pre>
+
+<p>
+Huh. Multiplying <code>1 + |1</code> by <code>|1</code> didn't do anything.
+Well, multiplying by 1 doesn't do anything either.
+</p>
+
+<pre class="example" id="org000000d">
+(1 + |1) ×  1 = 1 + |1
+(1 + |1) × |1 = 1 + |1
+</pre>
+
+<p>
+If I divide <code>1 + |1</code> by <code>1 + |1</code>, do I get 1 or <code>|1</code>?<sup><a id="fnr.split" class="footref" href="#fn.split" role="doc-backlink">1</a></sup>
+</p>
+
+<p>
+Let's try option 2. This time <code>|1 × |1 = -1</code>.
+</p>
+
+<pre class="example" id="org000000e">
+(1 + |1) ×  1 = 1 + |1
+(1 + |1) × |1 = |1 - 1 = -1 + |1
+</pre>
+
+<p>
+It turns out that with option 2 we can divide by <i>any</i> number except zero.
+</p>
+
+<details>
+<summary>Show me why division works (optional detour)</summary>
+
+<p>
+To undo multiplying by <code>1 + |1</code>, we need something we can multiply it by to get 1.
+Let's try <code>1 + ‖1</code> so the middle two terms cancel.
+</p>
+
+<pre class="example" id="org000000f">
+  (1 + |1) × (1 + ‖1)
+= 1 + ‖1 + |1 + (|1 × ‖1)
+= 1 + ‖1 + |1 + 1
+= 2
+</pre>
+
+<p>
+We wanted 1 and we got 2. I can fix that!
+Multiply by <code>1 + ‖1</code>, then divide both parts by 2.
+</p>
+
+<p>
+The same trick works for any pair \((a,b)\).
+Flip the sign of the second part and multiply.
+</p>
+
+\begin{align*}
+(a,b) \times (a,-b)
+&= (a^2,0) + (0,-ab) + (0,ab) + (b^2,0) \\
+&= (a^2+b^2,0)
+\end{align*}
+
+<p>
+Here's where our choice of signs matters.
+</p>
+
+<p>
+With option 1, that last term would have been \((-b^2,0)\), leaving us with \(a^2-b^2\).
+Pick \(a=b=1\) and we get zero! So \((1,1)\) times \((1,-1)\) gives us zero, just like \((1,1)\) times zero.
+We can't undo multiplying by \((1,1)\).
+</p>
+
+<p>
+With option 2, we get \(a^2+b^2\). The only way that's zero is if \(a\) and \(b\) are both zero.
+So for any nonzero \((a,b)\), we can divide both parts of \((a,-b)\) by \(a^2+b^2\) and get exactly what we wanted:
+</p>
+
+<p>
+\[
+(a,b) \times \left(\frac{a}{a^2+b^2}, \frac{-b}{a^2+b^2}\right) = (1,0)
+\]
+</p>
+
+<p>
+With option 1 we couldn't even divide by <code>1 + |1</code>. With option 2 we can divide by anything except zero!
+</p>
+
+</details>
+
+<p>
+We've reinvented the complex numbers!<sup><a id="fnr.complex" class="footref" href="#fn.complex" role="doc-backlink">2</a></sup>
+</p>
+</div>
+</div>
+<div id="outline-container-org0000011" class="outline-3">
+<h3 id="org0000011">The Multiplication Table</h3>
+<div class="outline-text-3" id="text-org0000011">
+<p>
+We've only given signs to numbers with one nonzero part.
+A number like <code>1 + |1</code> can't have any of the four signs.<sup><a id="fnr.sign" class="footref" href="#fn.sign" role="doc-backlink">3</a></sup>
+</p>
+
+<p>
+We get the <span class="fourth">neccative</span> row by negating each answer in the <span class="third">pleccative</span> row.
+</p>
+
+<div style="overflow-x:auto">
+<table class="compact">
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">×</th>
+<th scope="col" class="org-left">positive</th>
+<th scope="col" class="org-left">negative</th>
+<th scope="col" class="org-left"><span class="third">pleccative</span></th>
+<th scope="col" class="org-left"><span class="fourth">neccative</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>positive</b></td>
+<td class="org-left">positive</td>
+<td class="org-left">negative</td>
+<td class="org-left"><span class="third">pleccative</span></td>
+<td class="org-left"><span class="fourth">neccative</span></td>
+</tr>
+
+<tr>
+<td class="org-left"><b>negative</b></td>
+<td class="org-left">negative</td>
+<td class="org-left">positive</td>
+<td class="org-left"><span class="fourth">neccative</span></td>
+<td class="org-left"><span class="third">pleccative</span></td>
+</tr>
+
+<tr>
+<td class="org-left"><span class="third">pleccative</span></td>
+<td class="org-left"><span class="third">pleccative</span></td>
+<td class="org-left"><span class="fourth">neccative</span></td>
+<td class="org-left">negative</td>
+<td class="org-left">positive</td>
+</tr>
+
+<tr>
+<td class="org-left"><span class="fourth">neccative</span></td>
+<td class="org-left"><span class="fourth">neccative</span></td>
+<td class="org-left"><span class="third">pleccative</span></td>
+<td class="org-left">positive</td>
+<td class="org-left">negative</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org0000014" class="outline-2">
+<h2 id="org0000014">Did We Really Need <span class="fourth">Neccative</span> Numbers?</h2>
+<div class="outline-text-2" id="text-org0000014">
+<p>
+Could we have gotten away with just three signs?
+</p>
+
+<p>
+Multiplying by -1 twice has to get us back where we started.
+</p>
+
+<pre class="example" id="org0000012">
+|1 × -1 × -1 = |1
+</pre>
+
+<p>
+What sign would <code>|1 × -1</code> have?
+</p>
+
+<ul class="org-ul">
+<li>If it were <b>negative</b>, multiplying by -1 again would give us a positive number.</li>
+<li>If it were <b>positive</b>, multiplying by -1 again would give us a negative number.</li>
+<li>If it were <span class="third">pleccative</span>, well, that might work!</li>
+</ul>
+
+<p>
+But what about division?
+If <code>|1 × -1</code> is <span class="third">pleccative</span>, it has to be <code>|1</code>.
+And we already know that <code>|1 × 1 = |1</code>.
+</p>
+
+<p>
+So now we're saying <code>|1 × -1 = |1 × 1</code>.
+</p>
+
+<p>
+Divide both sides by <code>|1</code> and we're left with <code>-1 = 1</code>. Oops.
+</p>
+
+<p>
+If you want a secret <span class="third">third option</span>, you have to come up with a secret <span class="fourth">fourth option</span> too!
+</p>
+
+<aside id="org0000013">
+<p>
+By the way, this is just <a href="https://en.wikipedia.org/wiki/Lagrange%27s_theorem_(group_theory)">Lagrange's theorem</a> applied to the group of signs.
+</p>
+
+<p>
+Suppose every nonzero number has a sign and the signs of two numbers determine the sign of their product.
+Then the signs form a group under multiplication. The sign of 1 is the identity, and the sign of \(1/x\) is the inverse of the sign of \(x\).
+The positive and negative signs form a subgroup of size 2.
+</p>
+
+<p>
+Lagrange's theorem says the size of a subgroup divides the size of the group (for finite groups).
+So if we have finitely many signs, the number of signs has to be even.<sup><a id="fnr.roots" class="footref" href="#fn.roots" role="doc-backlink">4</a></sup>
+</p>
+</aside>
+</div>
+</div>
+<div id="outline-container-org0000015" class="outline-2">
+<h2 id="org0000015">AI Disclosure</h2>
+<div class="outline-text-2" id="text-org0000015">
+<ul class="org-ul">
+<li>I wrote nearly all of the prose, but AI was used heavily to review drafts, check the math, and help develop the proofs.</li>
+<li>The diagrams were generated by AI-written code.</li>
+</ul>
+</div>
+</div>
+<div id="footnotes">
+<h2 class="footnotes">Footnotes: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.split" class="footnum" href="#fnr.split" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+Picking <code>|1 × |1 = 1</code> gives us the <a href="https://en.wikipedia.org/wiki/Split-complex_number">split-complex numbers</a>.
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.complex" class="footnum" href="#fnr.complex" role="doc-backlink">2</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+In the usual notation for <a href="https://en.wikipedia.org/wiki/Complex_number">complex numbers</a>, \((a,b)\) is \(a+bi\). <span class="third">Pleccative</span> one is \(i\) and <span class="fourth">neccative</span> one is \(-i\).
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.sign" class="footnum" href="#fnr.sign" role="doc-backlink">3</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+Can we give <code>1 + |1</code> one of these signs? Look down the diagonal of the table. Every sign times itself gives us positive or negative, but <code>(1 + |1) × (1 + |1) = 1 + |1 + |1 - 1 = |2</code> is <span class="third">pleccative</span>!
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.roots" class="footnum" href="#fnr.roots" role="doc-backlink">4</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+Could we cover the whole complex plane by inventing a few more signs? Suppose we have \(n\) signs for the nonzero complex numbers. By Lagrange's theorem, the order of each sign divides \(n\), so raising any sign to the \(n\)th power gives the identity (positive). But \(-1\) has an \(n\)th root \(w\) in the complex numbers. That would make \(w^n = -1\) positive!
+</p></div></div>
+
+
+</div>
+</div>]]>
+    </content>
+  </entry>
+  <entry>
+    <title>Pleccative Numbers Almost Work</title>
+    <link rel="alternate" type="text/html" href="http://dpzmick.com/posts/2026-12-21-pleccative-numbers-almost-work.html"/>
+    <id>urn:uuid:1f19a70d-0ab0-3493-b74f-b47f76f924b0</id>
+    <updated>2026-12-21</updated>
+    <content type="html">
+      <![CDATA[<style>.org-src-container {white-space: pre; font-family: monospace }</style>
+               <style>
+  .third { color: #4caf50; font-weight: bold; font-style: italic; }
+  .fourth { color: #ac83e8; font-weight: bold; font-style: italic; }
+</style>
+
+<p>
+There's a meme going around (since August<sup><a id="fnr.origin" class="footref" href="#fn.origin" role="doc-backlink">1</a></sup>): when there are two options, add a fun third option.
+</p>
+<ul class="org-ul">
+<li>day, night, and <span class="third">trian</span></li>
+<li>hot, cold, and <span class="third">pord</span></li>
+<li>accept, decline, and <span class="third">sicnorp</span></li>
+<li>like, dislike, and <span class="third">plagopt</span></li>
+<li>awake, asleep, and <span class="third">ahypna</span></li>
+</ul>
+
+
+<figure id="org0000001">
+<img src="../static/pleccative/pord.png" alt="pord.png">
+
+</figure>
+
+<p>
+At the end of November, someone <i>discovered</i> <a href="https://knowyourmeme.com/memes/pleccative-numbers"><span class="third">pleccative</span> numbers</a>, a third kind of number (we have positive, negative, and now <span class="third">pleccative</span>).
+<span class="third">Pleccative</span> numbers are written with a bar in front; for example, <span class="third">pleccative</span> three is <code>|3</code>.
+People are talking about the secret third options, composing sentences with them, and asking <a href="https://www.reddit.com/r/HypotheticalPhysics/comments/1yaq201/what_if_pord_existed/">"what if pord existed?"</a> on physics subreddits.
+</p>
+
+<p>
+What should <code>|3 + |5</code> even be? And what about <code>|3 + 4</code>?
+This is <i>exactly</i> the sort of question mathematicians ask!
+People are doing math for fun, and might not even realize it.
+</p>
+
+<p>
+Let's ruin it, and do the math for real.
+Can we make <span class="third">pleccative</span> numbers work?
+</p>
+<div id="outline-container-org0000002" class="outline-2">
+<h2 id="org0000002">What Counts as a <span class="third">Pleccative</span> Number?</h2>
+<div class="outline-text-2" id="text-org0000002">
+<p>
+The fun part of the meme is that you get <i>one</i> more option.
+If I ask you for the sign of a nonzero number, you can now tell me it's positive, negative, or <span class="third">pleccative</span>.
+</p>
+
+<p>
+Let's take that literally.
+We'll use positive whole-number quantities (1, 2, 3, etc.), then pick one of the three signs to form a number.
+For the quantity 4, my options are <code>+4</code>, <code>-4</code>, and <code>|4</code>.
+Zero is still just zero (there is no negative zero or <span class="third">pleccative</span> zero).
+</p>
+
+<p>
+I'll call the ordinary integers (&hellip;, -2, -1, 0, 1, 2, &hellip;) "normal" numbers.
+Whatever answer we get when we add two numbers together has to be either a normal number or a <span class="third">pleccative</span> number.
+</p>
+</div>
+</div>
+<div id="outline-container-org0000003" class="outline-2">
+<h2 id="org0000003">Addition</h2>
+<div class="outline-text-2" id="text-org0000003">
+<p>
+Adding normal numbers together should work exactly like it always has.
+<code>3 + 5</code> is still <code>8</code>, and <code>-3 + -5</code> is still <code>-8</code>.
+Intuitively, we'd like addition of two <span class="third">pleccative</span> numbers to work the same way: <code>|3 + |5</code> is <code>|8</code>.
+</p>
+
+<p>
+We should be able to add up a bunch of numbers in any order (the <b>commutative property</b>).
+We should also get the same answer however we group them (the <b>associative property</b>).
+Also, adding zero to any value should give us back that value, so <code>|3 + 0 = |3</code>.
+</p>
+
+<p>
+Those rules do not seem to tell us anything about <code>|3 + 4</code>.
+But if we explore the implications of these rules, we'll see that there's really only one way to make all of this work.
+</p>
+</div>
+<div id="outline-container-org0000004" class="outline-3">
+<h3 id="org0000004">Normal Addition</h3>
+<div class="outline-text-3" id="text-org0000004">
+<p>
+Addition of normal numbers moves us left or right along the number line:
+</p>
+
+<svg viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from -6 to 6. Starting at 2, adding 3 moves right to 5, and adding -4 moves left to -2." style="display:block;margin:1.5em auto;max-width:560px;width:100%;height:auto;font-family:Consolas,Monaco,monospace">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<line x1="20.0" y1="85.0" x2="540.0" y2="85.0" stroke="#666" stroke-width="1.5" />
+<line x1="40.0" y1="80.0" x2="40.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="40.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">-6</text>
+<line x1="80.0" y1="80.0" x2="80.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="80.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">-5</text>
+<line x1="120.0" y1="80.0" x2="120.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="120.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">-4</text>
+<line x1="160.0" y1="80.0" x2="160.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="160.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">-3</text>
+<line x1="200.0" y1="80.0" x2="200.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="200.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">-2</text>
+<line x1="240.0" y1="80.0" x2="240.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="240.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">-1</text>
+<line x1="280.0" y1="80.0" x2="280.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="280.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">0</text>
+<line x1="320.0" y1="80.0" x2="320.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="320.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">1</text>
+<line x1="360.0" y1="80.0" x2="360.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="360.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">2</text>
+<line x1="400.0" y1="80.0" x2="400.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="400.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">3</text>
+<line x1="440.0" y1="80.0" x2="440.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="440.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">4</text>
+<line x1="480.0" y1="80.0" x2="480.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="480.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">5</text>
+<line x1="520.0" y1="80.0" x2="520.0" y2="90.0" stroke="#666" stroke-width="1" />
+<text x="520.0" y="107.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">6</text>
+<path d="M360.0 77 Q420.0 32 480.0 77" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
+<text x="420.0" y="48.5" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">+3</text>
+<path d="M360.0 77 Q280.0 -18 200.0 77" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
+<text x="280.0" y="23.5" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">+ -4</text>
+<circle cx="360.0" cy="85" r="4" fill="currentColor"/>
+</svg>
+</div>
+</div>
+<div id="outline-container-org0000009" class="outline-3">
+<h3 id="org0000009"><span class="third">Pleccative</span> Addition</h3>
+<div class="outline-text-3" id="text-org0000009">
+<p>
+<span class="third">Pleccative</span> numbers aren't positive or negative, so <code>|3</code> isn't on the number line.
+</p>
+
+<p>
+One proposal is that adding a <span class="third">pleccative</span> number and a "normal" number always brings you "closer" to zero<sup><a id="fnr.lord" class="footref" href="#fn.lord" role="doc-backlink">2</a></sup>:
+</p>
+
+<pre class="example" id="org0000005">
+|3 + 4  =  1
+|3 + -4 = -1
+</pre>
+
+<p>
+We already agreed that <code>|3 + 0 = |3</code>.
+Unfortunately, the "closer to zero" proposal breaks the associative property.
+Consider:
+</p>
+<pre class="example" id="org0000006">
+(|3 + 4) + -4   should equal   |3 + (4 + -4)
+   1     + -4                  |3 +    0
+     -3              ≠              |3
+</pre>
+
+<p>
+Could we fix this by picking a different normal number for <code>|3 + 4</code>?
+</p>
+
+<p>
+Nope. On the right, <code>4 + -4</code> is zero, and adding zero to <code>|3</code> gives us back <code>|3</code>.
+On the left, if <code>|3 + 4</code> were <i>any</i> normal number, adding <code>-4</code> would give us another normal number.
+We'd never get back to <code>|3</code>.
+</p>
+
+<p>
+This generalizes. We do not have to use <code>|3</code>, <code>4</code>, and <code>-4</code>. So we have a new rule:
+</p>
+<blockquote>
+<p>
+Adding a normal number to a <span class="third">pleccative</span> number has to give me a <span class="third">pleccative</span> number.
+</p>
+</blockquote>
+
+<p>
+Okay, but <i>which</i> <span class="third">pleccative</span> number?
+</p>
+
+<p>
+Here's one rule that works:
+</p>
+<blockquote>
+<p>
+<span class="third">Pleccative</span> numbers <i>swallow</i> normal numbers from either side.
+</p>
+</blockquote>
+
+<p>
+Let's check it:
+</p>
+
+<ul class="org-ul">
+<li><b>Commutative property</b>: <code>|3 + 4 = |3</code> and <code>4 + |3 = |3</code>.</li>
+<li><b>Zero</b> still works: <code>|3 + 0 = |3</code>.</li>
+<li>Nothing breaks with <span class="third">pleccative</span> + <span class="third">pleccative</span>: <code>|3 + |5 = |8</code>.</li>
+</ul>
+
+<p>
+The <b>associative property</b> (grouping doesn't matter) works too:
+</p>
+<pre class="example" id="org0000007">
+(|3 + 4) + -4   should equal   |3 + (4 + -4)
+   |3    + -4                  |3 +    0
+     |3              =              |3
+</pre>
+
+<p>
+If there's even one <span class="third">pleccative</span> number in the sum, all the normal numbers eventually get swallowed, whether we add them up first or swallow them one at a time.
+So, however we group things, we get the sum of just the <span class="third">pleccative</span> numbers.
+</p>
+
+<p>
+This version of <span class="third">pleccative</span> addition follows all of our rules, but it feels like we cheated.
+</p>
+
+<aside id="org0000008">
+<p>
+This is called a <i>commutative monoid</i>: a collection of things that you can add in any order, with any grouping, and with a zero that does nothing.
+</p>
+</aside>
+</div>
+</div>
+</div>
+<div id="outline-container-org000000d" class="outline-2">
+<h2 id="org000000d">Could We Do Any Better?</h2>
+<div class="outline-text-2" id="text-org000000d">
+<p>
+We've already figured out that <code>|3 + 4</code> has to be <span class="third">pleccative</span>.
+But why does it have to be <code>|3</code>? Why couldn't it be some other value like <code>|7</code> or <code>|67</code>?
+</p>
+
+<p>
+Let's start with a simpler problem.
+What is <code>|1 + 4</code>?
+</p>
+
+<p>
+First, observe that <code>|1 + |1</code> is the <i>only</i> way to add two <span class="third">pleccative</span> numbers together and get <code>|2</code>.
+</p>
+
+<aside id="org000000a">
+<p>
+<span class="third">Pleccative</span> quantities are positive whole numbers, and the only two that add up to 2 are 1 and 1.
+</p>
+</aside>
+
+<p>
+So then, what if we take two copies of <code>|1</code>, add 4 to one of them and -4 to the other, then add the results together?
+Since order and grouping don't matter, I can move the 4 and -4 next to each other:
+</p>
+
+<pre class="example" id="org000000b">
+  (|1 + 4) + (|1 + -4)
+= (|1 + |1) + (4 + -4)
+= |2 + 0
+= |2
+</pre>
+
+<p>
+It's hardly surprising that 4 and -4 cancel.
+The interesting bit is that <code>|1 + 4</code> and <code>|1 + -4</code> <i>both have to be <span class="third">pleccative</span></i>.
+</p>
+
+<p>
+There's only one way two <span class="third">pleccative</span> numbers can add up to <code>|2</code>.
+So both <code>|1 + 4</code> and <code>|1 + -4</code> have to be <code>|1</code>!
+</p>
+
+<p>
+I could have picked any normal number in place of 4 and added its negative to the other copy.
+So <code>|1</code> has to swallow <i>every</i> normal number.
+</p>
+
+<p>
+So what about <code>|3 + 4</code>?
+We know that <code>|3 = |1 + |1 + |1</code>, so:
+</p>
+
+<pre class="example" id="org000000c">
+  |3 + 4
+= |1 + |1 + (|1 + 4)
+= |1 + |1 + |1
+= |3
+</pre>
+
+<p>
+Every <span class="third">pleccative</span> number is just a bunch of copies of <code>|1</code> added together.
+We can always group the normal number with one of those copies and it'll get swallowed.
+</p>
+
+<p>
+We've just proved that swallowing is the <i>only</i> way to add these numbers and keep all of our rules: the rules didn't merely permit this behavior, they forced it.
+</p>
+</div>
+</div>
+<div id="outline-container-org000000f" class="outline-2">
+<h2 id="org000000f">Subtraction</h2>
+<div class="outline-text-2" id="text-org000000f">
+<p>
+Does subtraction still work?
+If I start with 3, add 7, then subtract 7, I get 3 back.
+I'd like to be able to do this with <span class="third">pleccative</span> numbers too.
+</p>
+
+<p>
+Suppose I start with 4 and add <code>|3</code>. I get <code>|3</code>.
+Suppose I start with 5 and add <code>|3</code>. I get <code>|3</code>.
+</p>
+
+<p>
+Now subtract <code>|3</code>.
+</p>
+
+<p>
+Do I get 4 or 5?
+</p>
+
+<p>
+I could have started with <i>any</i> normal number.
+Adding <code>|3</code> swallowed the information I need to undo the addition.
+</p>
+
+<aside id="org000000e">
+<p>
+If there were some number that undid adding <code>|3</code>, we could add it to both sides of <code>4 + |3 = 5 + |3</code> and get <code>4 = 5</code>.
+Oops.
+</p>
+</aside>
+
+<p>
+So, our rules forced addition to behave a certain way, and now subtraction <i>cannot work</i>.
+</p>
+</div>
+</div>
+<div id="outline-container-org0000010" class="outline-2">
+<h2 id="org0000010">This Is Abstract Algebra</h2>
+<div class="outline-text-2" id="text-org0000010">
+<p>
+I think it's pretty neat that we can make up a bunch of nonsense and then <i>prove</i> something about it.
+</p>
+
+<p>
+We never really decided what a <span class="third">pleccative</span> number <i>is</i>.
+We just picked a few rules we'd like addition to follow, then determined the full behavior of the system.
+Picking a set of rules for operations like addition and figuring out what follows from those rules is a big part of <i>abstract algebra</i>.
+</p>
+
+<p>
+Continue here, where we'll relax the rules and try again: <a href="./2026-12-21-fixing-pleccative-numbers.html"><span class="third">Pleccative</span> Numbers Require a Secret <span class="fourth">Fourth Option</span></a>.
+</p>
+</div>
+</div>
+<div id="outline-container-org0000011" class="outline-2">
+<h2 id="org0000011">AI Disclosure</h2>
+<div class="outline-text-2" id="text-org0000011">
+<ul class="org-ul">
+<li>I wrote nearly all of the prose, but AI was used heavily to review drafts, check the math, and help develop the proofs.</li>
+<li>The diagrams were generated by AI-written code.</li>
+</ul>
+</div>
+</div>
+<div id="footnotes">
+<h2 class="footnotes">Footnotes: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.origin" class="footnum" href="#fnr.origin" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+According to <a href="https://knowyourmeme.com/memes/pleccative-numbers">Know Your Meme</a>, it started on August 15, 2026, when X user @SlimerSlimy tried to invent a third thing besides day and night for a fictional world, and posted "trian" (which works in a 36-hour day) the next day.
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.lord" class="footnum" href="#fnr.lord" role="doc-backlink">2</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+Posted by X user @L0rdskywarppp on December 1, 2026, via <a href="https://knowyourmeme.com/memes/pleccative-numbers">Know Your Meme</a>.
+</p></div></div>
+
+
+</div>
+</div>]]>
+    </content>
+  </entry>
+  <entry>
     <title>Feistel Networks for Random Block Orders</title>
     <link rel="alternate" type="text/html" href="http://dpzmick.com/posts/2026-io500-feistel.html"/>
     <id>urn:uuid:4f798d7a-9886-3f3c-b803-227b9fe8bf65</id>
@@ -2696,9 +3689,6 @@ We need two things to understand this: a way to write rhythms as zeros and ones,
 </p>
 
 <style>
-  aside { border-left: 3px solid #666; padding-left: 1em; margin: 1.2em 0; font-size: 0.94em; opacity: 0.85; }
-  aside p:first-child { margin-top: 0; }
-  aside p:last-child { margin-bottom: 0; }
   details { border-left: 3px solid transparent; padding-left: 1em; margin: 1.2em 0; }
   details[open] { border-left-color: #666; }
   /* exported raw, so not in a <p> and gets no margins from anything */
